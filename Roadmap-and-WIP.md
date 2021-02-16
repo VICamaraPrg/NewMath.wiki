@@ -14,5 +14,6 @@ As well as implement 3 more arithmetic methods:
 * AreAmicableNumbers (Given 2 numbers, tell if those are amicable, (If the sum of the divisors of 'A' are equal to 'B' and viceversa)).
 
 # WIP
+Revision of 1.0 release.
 Currently we're working in set the proper overloads to methods in order to accept different data types.<br/>
 As well as trying to optimize **_isPrimeNumber_** and **_getFactors_**, since the last one performance is pretty bad.
