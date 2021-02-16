@@ -1,5 +1,5 @@
 # Sequences
-* fibonacciSequence
+### fibonacciSequence
 > Author: VICamaraPrg
 > > Version: 1.0
 
