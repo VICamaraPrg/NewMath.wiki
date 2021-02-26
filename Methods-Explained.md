@@ -1,15 +1,23 @@
 # Index
+* [Arithmetic](#arithmetic)
+  * [isAbundantNumber](#isabundantnumber)
 * [Sequences](#sequences)
   * [fibonacciSequence](#fibonaccisequence)
   * [factorialSequence](#factorialsequence)
-* [Mathematics](#mathematics)
+* [Prime](#prime)
+  * [getNextPrime](#getNextPrime)
   * [isPrimeNumber](#isprimenumber)
   * [nPrimeNumbers](#nprimenumbers)
+* [Utils](#utils)
   * [greatestCD](#greatestcd)
+  * [leastCM](#leastcm)
 
+
+# Arithmetic
+### isAbundantNumber
 
 # Sequences
-## Note: All methods are made to be as efficient as possible, either iterative or recursive.
+## Note: All methods are made to be as efficient as possible, either iterative or recursive. With time, some methods will be improved in therms of complexity, both time and computing.
 ### fibonacciSequence
 > Version: 1.0
 
@@ -31,7 +39,13 @@ We have the same problem as Fibonacci sequence, as the factorial grows even fast
 <b>*We take note that it hasn't necesarily to return a `long`, since we can express it in scientific notation.
 Anyway this feature is planned for a future release.*</b>
 
-# Mathematics
+# Prime
+### getNextPrime
+> Version: 1.0
+
+This method takes as a parameter whatever `int` value positive or negative, and returns the next closest prime number to that input number.<br/>
+So if our input is `9`, the output will be the next prime closest to 9, so that is `11`. As well as if our input is `23` (A prime number itself), will return the next one: `29`.
+
 ### isPrimeNumber
 > Version: 1.0
 
@@ -46,8 +60,10 @@ This method takes as a parameter the desired limit to get prime numbers, returni
 For example if our input is 46, will return: `[0, 1, 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43]`.<br/>
 <b>*As this method calls directly to isPrime(), optimizing isPrime() will also optimize this method as well.*</b>
 
+# Utils
 ### greatestCD
-> version: 1.0
+> Version: 1.0
+> > Note: This method has already an overcharge, accepting `int` and `long` values.
 
 This method takes as a parameter 2 integers and outputs the greatest common divisor as `int`.<br/>
 The greatest common divisor applies the commutative property, so `gcd(100,42) == gcd(42,100)`.<br/>
@@ -55,3 +71,11 @@ The implementation of this method is based on `Euclid Division` algorithm that s
 So we need to iterate the formula and do a variable exchange to get close to the result.<br/>
 For example: We want to calculate `greatestCD(204, 165)` > `a = 204, b = 165, temp = 165` > `b = (204 % 165) = 39, a = 165` > `temp = 39, b = (165 % 39) = 9, a = 39` > `temp = 9, b = (39 % 9) = 3, a = 9` > `temp = 3, b = (9 % 3) = 0, a = 3`.
 The method is set to do this until `b` is different of 0, on that last iteration, the last state of `a` was 3, so the loop cannot continue anymore and `a` is returned, <b>*greatestCD(204, 165) = 3*</b>.
+
+### leastCM
+> Version: 1.0
+> > Note: This method has already an overcharge, accepting `int` and `long` values.
+
+This method takes as a parameter 2 integers and outputs the least common multiple as `int`.<br/>
+As for the algorithm, I used the given formula which also uses *greatestCD()*: `leastCM(a,b) = (|(a*b)| / greatestCD(a,b))`<br/>
+So: `|3*12| / greatestCD(3,8) = 36 / 3  = 12`
