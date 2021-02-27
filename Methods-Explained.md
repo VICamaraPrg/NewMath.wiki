@@ -1,43 +1,62 @@
 # Index
 * [Arithmetic](#arithmetic)
   * [isAbundantNumber](#isabundantnumber)
-* [Sequences](#sequences)
-  * [fibonacciSequence](#fibonaccisequence)
-  * [factorialSequence](#factorialsequence)
+  * [isDeficientNumber](#isdeficientnumber)
+  * [isPerfectNumber](#isperfectnumber)
+* [Factorization](#factorization)
+  * [getFactors](#getFactors)
+  * [primeFactors](#primefactors)
 * [Prime](#prime)
   * [getNextPrime](#getNextPrime)
   * [isPrimeNumber](#isprimenumber)
   * [nPrimeNumbers](#nprimenumbers)
+* [Fraction](#fraction)
+  * [Constructors](#constructors)
+  * [Simplify](#simplify)
+* [Sequences](#sequences)
+  * [fibonacciSequence](#fibonaccisequence)
+  * [factorialSequence](#factorialsequence)
 * [Utils](#utils)
   * [greatestCD](#greatestcd)
   * [leastCM](#leastcm)
 
-
 # Arithmetic
-### isAbundantNumber
-
-# Sequences
 ## Note: All methods are made to be as efficient as possible, either iterative or recursive. With time, some methods will be improved in therms of complexity, both time and computing.
-### fibonacciSequence
+### isAbundantNumber
 > Version: 1.0
 
-This method takes as a parameter the desired limit of the Fibonacci sequence as an `ArrayList<Long>`.<br/>
-Fibonacci sequence takes 2 starting numbers (Usually 0 and 1), and the sequence follows as: `The next number is the sum of the 2 previous ones`.<br/>
-Or `n+1 = ((n) + (n-1))`.<br/>
-For example: If limit is 19, the method will output: `[1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765]`<br/> That is, the first 19 terms of the Fibonacci sequence expressed as `long` values, since `int` values are pretty short to handle this sequence.<br/>
-That's why an `StackOverflowError` is thrown if the limit of the sequence is higher than 91, because it overflows `9223372036854775807`.<br/>
-<b>*We take note that it hasn't necesarily to return a `long`, since we can express it in scientific notation.
-Anyway this feature is planned for a future release.*</b>
+This method returns a `boolean` based if the input is an abundant number.<br/>
+An abundant number is a number that the sum of its natural factors (Excluding itself), is <b>*higher*</b> than the input itself.<br/>
+For example: 12 is the first abundant number, because the sum of its natural factors is higher than 12 `[1,2,3,4,6] = 16`.
 
-### factorialSequence
+### isDeficientNumber
 > Version: 1.0
 
-This method takes as a parameter a number `n` to make the factorial sequence from 0 to `n`, and returns it as an `ArrayList<Long>`.<br/>
-The factorial is the product of all positive integers less or equal than `n`, or `n! = n(n-1)(n-2)...` also `7! = 7·6·5·4·3·2·1 = 5040`.<br/>
-As the output of `7!` in the method will be: `[1, 2, 6, 24, 120, 720, 5040]`.<br/>
-We have the same problem as Fibonacci sequence, as the factorial grows even faster than Fiboncci, the max limit to express it cannot be higher than 20 or an `StackOverflowError` will be thrown.<br/>
-<b>*We take note that it hasn't necesarily to return a `long`, since we can express it in scientific notation.
-Anyway this feature is planned for a future release.*</b>
+This method returns a `boolean` based if the input is a deficient number.<br/>
+A deficient number is the oposite of abundant number, the sum of its natural factors (Excluding itself), is <b>*lower*</b> than the input itself.<br/>
+For example: 8 is a deficient number, because the sum of its natural factors is lower than 8 `[1,2,4] = 7`.
+
+### isPerfectNumber
+> Version: 1.0
+
+This method returns a `boolean` based if the input is a perfect number.<br/>
+A perfect number stands inbetween of abundant number and deficient number, the sum of its natural factors (Excluding itself), is <b>*exacly the same*</b> to the input itself.<br/>
+For example: 6 and 28 are the first of the first hundred natural perfect numbers, because the sum of its natural factors are equal to themselves respectively:<br/> `(6) [1,2,3] = 6 | (28) [1,2,4,7,14] = 28`.
+
+# Factorization
+### getFactors
+> Version: 1.0
+
+This method returns an `ArrayList<Integer>` with all the natural factors/divisors of the input.
+As a difference from prime factorization, this method will return every single possible factor of the input.<br/>
+For example: `(14827579) [1, 13, 31, 403, 36793, 478309, 1140583, 14827579]`.
+
+### primeFactors
+> Version: 1.0
+> > Computing complexity: `sqrt(x) / 2`, already tested.
+
+This method returns an `ArrayList<Integer>` with all the prime factors of the input.
+For example: `(2048) = [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]` or 2^11.<br/>`(3219109) = [43, 43, 1741]` or (43^2 * 1741).
 
 # Prime
 ### getNextPrime
@@ -59,6 +78,43 @@ A prime number a natural number, that its only divisors are 1 and itself. Becaus
 This method takes as a parameter the desired limit to get prime numbers, returning them as `ArrayList<Integer>`.<br/>
 For example if our input is 46, will return: `[0, 1, 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43]`.<br/>
 <b>*As this method calls directly to isPrime(), optimizing isPrime() will also optimize this method as well.*</b>
+
+# Fraction
+### Constructors
+
+Fraction class has 2 different constructors, one indicating a `double` value that will perform the transformation to a readable fraction.<br/>
+For example, if we input `5.2181756`, our fraction will be `52181756/10000000`, <b>hopefully we have a method to simplify fractions, explained after constructors!!.</b><br/>
+<br/>
+The second constructor takes as a parameter two `int` values, indicating the numerator and the denominator.</br>
+If we input `13045439/2500000`, our fraction value will be `5.2181756`, that is the simplified fraction of the previous example!!
+<br/>
+
+### Simplify
+
+This method reduces the fraction to the lowests numbers possible, it does it by applying the [greatestCD](#greatestcd) of the numerator and denominator.<br/>
+So if we have the following fraction: `1024/2048`, the simplified way to express it is `1/2`!! Or `0.5` as value.
+
+# Sequence
+### fibonacciSequence
+> Version: 1.0
+
+This method takes as a parameter the desired limit of the Fibonacci sequence as an `ArrayList<Long>`.<br/>
+Fibonacci sequence takes 2 starting numbers (Usually 0 and 1), and the sequence follows as: `The next number is the sum of the 2 previous ones`.<br/>
+Or `n+1 = ((n) + (n-1))`.<br/>
+For example: If limit is 19, the method will output: `[1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765]`<br/> That is, the first 19 terms of the Fibonacci sequence expressed as `long` values, since `int` values are pretty short to handle this sequence.<br/>
+That's why an `StackOverflowError` is thrown if the limit of the sequence is higher than 91, because it overflows `9223372036854775807`.<br/>
+<b>*We take note that it hasn't necesarily to return a `long`, since we can express it in scientific notation.
+Anyway this feature is planned for a future release.*</b>
+
+### factorialSequence
+> Version: 1.0
+
+This method takes as a parameter a number `n` to make the factorial sequence from 0 to `n`, and returns it as an `ArrayList<Long>`.<br/>
+The factorial is the product of all positive integers less or equal than `n`, or `n! = n(n-1)(n-2)...` also `7! = 7·6·5·4·3·2·1 = 5040`.<br/>
+As the output of `7!` in the method will be: `[1, 2, 6, 24, 120, 720, 5040]`.<br/>
+We have the same problem as Fibonacci sequence, as the factorial grows even faster than Fiboncci, the max limit to express it cannot be higher than 20 or an `StackOverflowError` will be thrown.<br/>
+<b>*We take note that it hasn't necesarily to return a `long`, since we can express it in scientific notation.
+Anyway this feature is planned for a future release.*</b>
 
 # Utils
 ### greatestCD
