@@ -13,12 +13,17 @@
 * [Fraction](#fraction)
   * [Constructors](#constructors)
   * [Simplify](#simplify)
+  * [Getters](#getters)
+  * [Setters](#setters)
 * [Sequences](#sequences)
   * [fibonacciSequence](#fibonaccisequence)
   * [factorialSequence](#factorialsequence)
 * [Utils](#utils)
   * [greatestCD](#greatestcd)
   * [leastCM](#leastcm)
+  * [factorialList](#factoriallist)
+  * [factorial](#factorial)
+  * [doublefactorial](#doubleFactorial)
 
 # Arithmetic
 ## Note: All methods are made to be as efficient as possible, either iterative or recursive. With time, some methods will be improved in therms of complexity, both time and computing.
@@ -82,6 +87,7 @@ For example if our input is 46, will return: `[0, 1, 2, 3, 5, 7, 11, 13, 17, 19,
 # Fraction
 ### Constructors
 
+
 Fraction class has 2 different constructors, one indicating a `double` value that will perform the transformation to a readable fraction.<br/>
 For example, if we input `5.2181756`, our fraction will be `52181756/10000000`, <b>hopefully we have a method to simplify fractions, explained after constructors!!.</b><br/>
 <br/>
@@ -90,9 +96,15 @@ If we input `13045439/2500000`, our fraction value will be `5.2181756`, that is 
 <br/>
 
 ### Simplify
+> Version: 1.0
 
 This method reduces the fraction to the lowests numbers possible, it does it by applying the [greatestCD](#greatestcd) of the numerator and denominator.<br/>
 So if we have the following fraction: `1024/2048`, the simplified way to express it is `1/2`!! Or `0.5` as value.
+
+### Getters
+This class has 4 getters: getDenominator(), getNumerator(), getValue() and toString().
+### Setters
+This class has 2 setters: setDenominator(), setNumerator(). There's no point to modify the actual value of a fraction, since it will modify denominator and numerator.
 
 # Sequence
 ### fibonacciSequence
@@ -134,4 +146,25 @@ The method is set to do this until `b` is different of 0, on that last iteration
 
 This method takes as a parameter 2 integers and outputs the least common multiple as `int`.<br/>
 As for the algorithm, I used the given formula which also uses *greatestCD()*: `leastCM(a,b) = (|(a*b)| / greatestCD(a,b))`<br/>
-So: `|3*12| / greatestCD(3,8) = 36 / 3  = 12`
+So: `|3*12| / greatestCD(3,8) = 36 / 3  = 12`.
+
+### factorial
+> Version: 1.0
+
+This method returns a `long` value indicating what is the input factorial.<br/>
+For example: If our input is `11`, will return; `(1*2*3*4*5*6*7*8*9*10*11) = 39916800`.
+
+### factorialList
+> Version: 1.0
+
+This method uses the previous <b>factorial</b> method to generate a list with all factorial numbers from 1 to the input number (inclusive).
+For example: If our input is `9`, the method will return an `ArrayList<Long>`, containing `[1, 2, 6, 24, 120, 720, 5040, 40320, 362880]`.
+That is, the method does this: `[1!, 2!, 3!, 4!, 5!, 6!, 7!, 8!, 9!]`
+
+### doubleFactorial
+> Version: 1.0
+
+This method returns the double factorial (or semi factorial) of a number as `long` value.<br/>
+Don't misunderstand double factorial as `(n!)!`, as that means the factorial of the factorial or `(5!)! = 120! = A huge number`.<br/>
+Double factorial takes the parity (odd or even) as a crucial step to calculate it, that means if the input is an even number, will take its lower even  natural numbers (including itself, but excluding 0) and multiply it by them or: `6!! = 6*4*2 = 48`<br/>
+And if it is an odd number: `7!! = 7*5*3*1 = 105`.
