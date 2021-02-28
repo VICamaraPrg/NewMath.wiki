@@ -65,4 +65,7 @@ Modified method name isPerfectNumber to isPerfect.<br/>
 
 Modified method name fibonacciSequence to fibonacci<br/>
 
+### Utils class 1.0 > 1.0.1
 
+Modified all methods to be sorted alphabetically (To search quicker).<br/>
+Added doubleFactorialList().<br/>
